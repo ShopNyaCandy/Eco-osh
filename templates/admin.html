@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoOsh — Админ-панель</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body class="admin-body">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="brand-dot"></span>
+      </div>
+      <div>
+        <h1 class="brand-title" data-i18n="admin_title">EcoOsh · Админ-панель</h1>
+        <p class="brand-subtitle" data-i18n="admin_subtitle">Модерация жалоб и контроль обращений</p>
+      </div>
+    </a>
+
+    <div class="topbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="ru" type="button">RU</button>
+        <button class="lang-btn" data-lang="ky" type="button">KY</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+
+      <a class="btn btn-secondary" href="/" data-i18n="open_map_btn">Открыть карту</a>
+      <div id="adminUserPill" class="user-pill hidden">
+        <span id="adminAvatarInitial" class="user-avatar">А</span>
+        <span id="adminDisplayName" class="user-name">Администратор</span>
+        <button id="adminLogoutBtn" class="btn-link" type="button" data-i18n="logout_btn">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Admin Login Gate -->
+    <section id="adminLoginGate" class="admin-gate-card hidden">
+      <h2 data-i18n="admin_gate_title">Вход для администратора</h2>
+      <p id="adminGateMessage" data-i18n="admin_gate_msg">
+        Войдите с учётной записью администратора, чтобы просматривать все жалобы, менять статусы и добавлять комментарии.
+      </p>
+
+      <form id="adminLoginForm" class="stack-form">
+        <div class="form-group">
+          <label class="field-label" for="adminEmail" data-i18n="email_label">Электронная почта</label>
+          <input
+            id="adminEmail"
+            class="text-input"
+            type="email"
+            placeholder="admin@ecoosh.kg"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="adminPassword" data-i18n="password_label">Пароль</label>
+          <input
+            id="adminPassword"
+            class="text-input"
+            type="password"
+            placeholder="Введите пароль"
+            data-i18n-placeholder="password_placeholder"
+            required
+          />
+        </div>
+        <p id="adminLoginFeedback" class="form-feedback hidden"></p>
+        <button class="btn btn-primary full-width" type="submit" data-i18n="admin_login_btn">Войти в панель</button>
+      </form>
+    </section>
+
+    <!-- Main Admin Workspace -->
+    <section id="adminDashboardContent" class="hidden" style="display:flex;flex-direction:column;gap:18px;">
+      <!-- Summary KPI Cards -->
+      <div class="admin-stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-label" data-i18n="stat_total">Всего жалоб</div>
+          <div id="statTotal" class="stat-card-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label" data-i18n="stat_open">Новые</div>
+          <div id="statOpen" class="stat-card-value" style="color:var(--status-unhealthy);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label" data-i18n="stat_in_progress">В работе</div>
+          <div id="statInProgress" class="stat-card-value" style="color:var(--status-moderate);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label" data-i18n="stat_resolved">Решено</div>
+          <div id="statResolved" class="stat-card-value" style="color:var(--status-good);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label" data-i18n="stat_users">Пользователей</div>
+          <div id="statUsers" class="stat-card-value">0</div>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="segmented-tabs" style="max-width:340px;margin-bottom:0;">
+        <button id="tabReportsView" class="segmented-tab active" type="button" data-i18n="tab_reports">Жалобы жителей</button>
+        <button id="tabUsersView" class="segmented-tab" type="button" data-i18n="tab_users">Пользователи</button>
+      </div>
+
+      <!-- Reports Panel -->
+      <div id="reportsPanel" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="admin-toolbar">
+          <input
+            id="adminSearchInput"
+            class="text-input search-box"
+            type="search"
+            placeholder="Поиск по заголовку, описанию или автору..."
+            data-i18n-placeholder="admin_search_placeholder"
+          />
+          <select id="adminStatusFilter" class="text-input">
+            <option value="all" data-i18n="all_statuses">Все статусы</option>
+            <option value="open" data-i18n="rep_open">Новая</option>
+            <option value="in_progress" data-i18n="rep_in_progress">В работе</option>
+            <option value="resolved" data-i18n="rep_resolved">Решена</option>
+            <option value="rejected" data-i18n="rep_rejected">Отклонена</option>
+          </select>
+          <select id="adminCategoryFilter" class="text-input">
+            <option value="all" data-i18n="all_categories">Все категории</option>
+            <option value="air" data-i18n="cat_air">Воздух</option>
+            <option value="water" data-i18n="cat_water">Вода</option>
+            <option value="soil_waste" data-i18n="cat_soil_waste">Почва и отходы</option>
+            <option value="noise_green" data-i18n="cat_noise_green">Шум и зелень</option>
+          </select>
+          <select id="adminSeverityFilter" class="text-input">
+            <option value="all" data-i18n="all_severities">Любая опасность</option>
+            <option value="critical" data-i18n="status_critical">Критично</option>
+            <option value="unhealthy" data-i18n="status_unhealthy">Вредно</option>
+            <option value="moderate" data-i18n="status_moderate">Умеренно</option>
+            <option value="good" data-i18n="sev_low">Низкая</option>
+          </select>
+          <button id="refreshAdminBtn" class="btn btn-secondary" type="button" data-i18n="refresh_btn">Обновить</button>
+        </div>
+
+        <p id="adminActionFeedback" class="form-feedback hidden"></p>
+
+        <div class="table-card">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_issue_coords">Проблема и координаты</th>
+                <th data-i18n="th_author_date">Автор и дата</th>
+                <th data-i18n="th_category">Категория</th>
+                <th data-i18n="th_status_note">Статус и комментарий</th>
+                <th data-i18n="th_actions">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="adminReportsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users Panel -->
+      <div id="usersPanel" class="table-card hidden">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th data-i18n="th_name">Имя</th>
+              <th data-i18n="th_email">Электронная почта</th>
+              <th data-i18n="th_role">Роль</th>
+              <th data-i18n="th_reports_count">Отправлено жалоб</th>
+              <th data-i18n="th_reg_date">Дата регистрации</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

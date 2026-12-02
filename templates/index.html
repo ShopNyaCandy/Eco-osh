@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoOsh — Экологическая карта города Ош</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body class="map-locked">
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <button id="sidebarToggleBtn" class="icon-btn mobile-only" type="button" aria-label="Menu">
+          &#9776;
+        </button>
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-dot"></span>
+        </div>
+        <div>
+          <h1 class="brand-title">EcoOsh</h1>
+          <p class="brand-subtitle" data-i18n="brand_subtitle">Экологический мониторинг Оша</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-pill">
+          <span class="kpi-label" data-i18n="kpi_air">Воздух (AQI)</span>
+          <strong id="kpiAirAqi" class="kpi-value">--</strong>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label" data-i18n="kpi_water">Ак-Буура (WQI)</span>
+          <strong id="kpiWaterWqi" class="kpi-value">--</strong>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label" data-i18n="kpi_alerts">Тревоги</span>
+          <strong id="kpiAlerts" class="kpi-value alert-text">--</strong>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label" data-i18n="kpi_reports">Жалобы</span>
+          <strong id="kpiReports" class="kpi-value">--</strong>
+        </div>
+        <div id="weatherPill" class="kpi-pill weather-pill hidden">
+          <span id="weatherText" class="kpi-value">--</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="ru" type="button">RU</button>
+          <button class="lang-btn" data-lang="ky" type="button">KY</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <a id="adminNavLink" class="btn btn-ghost hidden" href="/admin" data-i18n="admin_panel_btn">Админ-панель</a>
+
+        <div id="guestAuthControls" class="auth-actions">
+          <button id="openLoginBtn" class="btn btn-ghost" type="button" data-i18n="login_btn">Войти</button>
+          <button id="openRegisterBtn" class="btn btn-secondary" type="button" data-i18n="register_btn">Регистрация</button>
+        </div>
+
+        <div id="userProfileControls" class="user-pill hidden">
+          <span id="userAvatarInitial" class="user-avatar">А</span>
+          <span id="userDisplayName" class="user-name">Пользователь</span>
+          <button id="logoutBtn" class="btn-link" type="button" data-i18n="logout_btn">Выйти</button>
+        </div>
+
+        <button id="openReportModalBtn" class="btn btn-primary" type="button" data-i18n="report_btn">
+          + Сообщить
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Workspace -->
+    <main class="workspace">
+      <!-- Minimalist Left Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-section">
+          <label class="field-label" for="searchInput" data-i18n="search_label">Поиск точки или района</label>
+          <input
+            id="searchInput"
+            class="text-input"
+            type="search"
+            placeholder="Например: Ак-Буура, Жайма, ХБК..."
+            data-i18n-placeholder="search_placeholder"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="sidebar-section">
+          <span class="field-label" data-i18n="layers_label">Слои загрязнения</span>
+          <div id="categoryFilters" class="pill-group" role="group">
+            <button class="pill active" data-category="all" type="button" data-i18n="cat_all">Все</button>
+            <button class="pill" data-category="air" type="button" data-i18n="cat_air">Воздух</button>
+            <button class="pill" data-category="water" type="button" data-i18n="cat_water">Вода</button>
+            <button class="pill" data-category="soil_waste" type="button" data-i18n="cat_soil_waste">Почва и отходы</button>
+            <button class="pill" data-category="noise_green" type="button" data-i18n="cat_noise_green">Шум и зелень</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <span class="field-label" data-i18n="condition_label">Состояние</span>
+          <div id="statusFilters" class="pill-group" role="group">
+            <button class="pill active" data-status="all" type="button" data-i18n="status_all">Все</button>
+            <button class="pill" data-status="good" type="button" data-i18n="status_good">Хорошо</button>
+            <button class="pill" data-status="moderate" type="button" data-i18n="status_moderate">Умеренно</button>
+            <button class="pill" data-status="unhealthy" type="button" data-i18n="status_unhealthy">Вредно</button>
+            <button class="pill" data-status="critical" type="button" data-i18n="status_critical">Критично</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section toggles-row">
+          <label class="toggle-item">
+            <input id="heatmapToggle" type="checkbox" checked />
+            <span data-i18n="toggle_heatmap">Тепловая карта</span>
+          </label>
+          <label class="toggle-item">
+            <input id="reportsToggle" type="checkbox" checked />
+            <span data-i18n="toggle_reports">Жалобы жителей</span>
+          </label>
+        </div>
+
+        <div class="sidebar-list-header">
+          <span data-i18n="stations_list_title">Станции мониторинга</span>
+          <span id="stationCountBadge" class="count-badge">0</span>
+        </div>
+
+        <div id="stationList" class="station-list" aria-live="polite"></div>
+      </aside>
+
+      <!-- Interactive Map Canvas -->
+      <section class="map-stage">
+        <div id="map"></div>
+
+        <!-- Floating Basemap Switcher -->
+        <div class="map-toolbar" role="group">
+          <button id="refreshLiveBtn" class="map-mode-btn live-pill-btn" type="button" data-i18n-title="refresh_live_title" title="Обновить данные">
+            <span id="liveIndicatorDot" class="live-dot"></span>
+            <span id="liveIndicatorLabel" data-i18n="live_badge">Live</span>
+          </button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="map-mode-btn active" data-basemap="osm" type="button" data-i18n="mode_osm">Улицы</button>
+          <button class="map-mode-btn" data-basemap="satellite" type="button" data-i18n="mode_satellite">Спутник</button>
+          <button class="map-mode-btn" data-basemap="light" type="button" data-i18n="mode_light">Светлая</button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button id="resetMapViewBtn" class="map-mode-btn" type="button" data-i18n="center_osh">
+            Центр Оша
+          </button>
+        </div>
+
+        <!-- Coordinate Pick Banner -->
+        <div id="pickModeBanner" class="pick-banner hidden">
+          <span data-i18n="pick_banner_text">Нажмите в любой точке карты Оша, чтобы указать место нарушения.</span>
+          <button id="cancelPickBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="cancel_btn">Отмена</button>
+        </div>
+
+        <!-- Minimalist Legend -->
+        <div class="map-legend">
+          <h4 data-i18n="legend_title">Шкала состояния</h4>
+          <div class="legend-item"><span class="dot dot-good"></span> <span data-i18n="status_good">Хорошо</span></div>
+          <div class="legend-item"><span class="dot dot-moderate"></span> <span data-i18n="status_moderate">Умеренно</span></div>
+          <div class="legend-item"><span class="dot dot-unhealthy"></span> <span data-i18n="status_unhealthy">Вредно</span></div>
+          <div class="legend-item"><span class="dot dot-critical"></span> <span data-i18n="status_critical">Критично</span></div>
+          <div class="legend-item"><span class="dot dot-report"></span> <span data-i18n="legend_report">Жалоба жителя</span></div>
+        </div>
+
+        <!-- Station Details Drawer -->
+        <aside id="detailDrawer" class="detail-drawer hidden">
+          <div class="drawer-header">
+            <div>
+              <span id="detailCategory" class="category-chip">Категория</span>
+              <h2 id="detailName">Название станции</h2>
+              <p id="detailDistrict" class="detail-district">Район</p>
+              <p id="detailSourceMeta" class="detail-source-meta"></p>
+            </div>
+            <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="Close">
+              &times;
+            </button>
+          </div>
+
+          <div class="score-banner">
+            <div>
+              <span id="detailScoreLabel" class="score-label">AQI</span>
+              <div id="detailScoreValue" class="score-value">--</div>
+            </div>
+            <span id="detailStatusBadge" class="status-badge">--</span>
+          </div>
+
+          <div id="detailMetricsGrid" class="metrics-grid"></div>
+
+          <div class="chart-box">
+            <h3 data-i18n="trend_title">Динамика показателя</h3>
+            <canvas id="trendChart" height="150"></canvas>
+          </div>
+
+          <div class="insight-box">
+            <h3 data-i18n="summary_title">Экологическая оценка</h3>
+            <p id="detailSummary"></p>
+            <h4 data-i18n="recommendation_title">Рекомендация</h4>
+            <p id="detailRecommendation" class="recommendation-text"></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <!-- Auth Modal (Login & Registration) -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 id="authModalTitle" data-i18n="auth_modal_title">Аккаунт EcoOsh</h2>
+        <button id="closeAuthModalBtn" class="icon-btn" type="button" aria-label="Close">
+          &times;
+        </button>
+      </div>
+
+      <div class="segmented-tabs" role="tablist">
+        <button id="tabLoginBtn" class="segmented-tab active" type="button" data-auth-mode="login" data-i18n="tab_login">Вход</button>
+        <button id="tabRegisterBtn" class="segmented-tab" type="button" data-auth-mode="register" data-i18n="tab_register">Регистрация</button>
+      </div>
+
+      <p id="authContextHint" class="helper-banner hidden"></p>
+
+      <form id="authForm" class="stack-form">
+        <div id="fullNameGroup" class="form-group hidden">
+          <label class="field-label" for="authFullName" data-i18n="full_name_label">Имя и фамилия</label>
+          <input
+            id="authFullName"
+            class="text-input"
+            type="text"
+            placeholder="Например: Айгерим Асанова"
+            data-i18n-placeholder="full_name_placeholder"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="authEmail" data-i18n="email_label">Электронная почта</label>
+          <input
+            id="authEmail"
+            class="text-input"
+            type="email"
+            placeholder="name@example.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="authPassword" data-i18n="password_label">Пароль</label>
+          <input
+            id="authPassword"
+            class="text-input"
+            type="password"
+            placeholder="Минимум 6 символов"
+            data-i18n-placeholder="password_placeholder"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <p id="authFeedback" class="form-feedback hidden"></p>
+
+        <button id="authSubmitBtn" class="btn btn-primary full-width" type="submit">
+          Войти
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Citizen Report Modal -->
+  <div id="reportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="reportModalTitle" data-i18n="report_modal_title">Сообщить об экологической проблеме</h2>
+        <button id="closeReportModalBtn" class="icon-btn" type="button" aria-label="Close">
+          &times;
+        </button>
+      </div>
+
+      <form id="reportForm" class="stack-form">
+        <div class="form-group">
+          <label class="field-label" for="reportTitle" data-i18n="report_title_label">Заголовок проблемы</label>
+          <input
+            id="reportTitle"
+            name="title"
+            class="text-input"
+            type="text"
+            placeholder="Например: Чёрный дым во дворе жилого дома"
+            data-i18n-placeholder="report_title_placeholder"
+            required
+            minlength="4"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label" for="reportCategory" data-i18n="report_category_label">Категория</label>
+            <select id="reportCategory" name="category" class="text-input" required>
+              <option value="air" data-i18n="cat_opt_air">Загрязнение воздуха</option>
+              <option value="water" data-i18n="cat_opt_water">Загрязнение воды</option>
+              <option value="soil_waste" data-i18n="cat_opt_soil">Почва и отходы</option>
+              <option value="noise_green" data-i18n="cat_opt_noise">Шум и озеленение</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="field-label" for="reportSeverity" data-i18n="report_severity_label">Уровень опасности</label>
+            <select id="reportSeverity" name="severity" class="text-input" required>
+              <option value="moderate" data-i18n="sev_opt_moderate">Умеренный</option>
+              <option value="unhealthy" data-i18n="sev_opt_unhealthy">Вредный</option>
+              <option value="critical" data-i18n="sev_opt_critical">Критичный</option>
+              <option value="good" data-i18n="sev_opt_good">Наблюдение (низкий)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="coords-header">
+            <span class="field-label" data-i18n="coords_label">Координаты (г. Ош)</span>
+            <button id="pickOnMapBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="pick_on_map_btn">
+              Указать на карте
+            </button>
+          </div>
+          <div class="form-row">
+            <input
+              id="reportLat"
+              name="lat"
+              class="text-input mono"
+              type="number"
+              step="0.000001"
+              value="40.514000"
+              required
+            />
+            <input
+              id="reportLng"
+              name="lng"
+              class="text-input mono"
+              type="number"
+              step="0.000001"
+              value="72.816100"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="reportDescription" data-i18n="report_desc_label">Описание ситуации</label>
+          <textarea
+            id="reportDescription"
+            name="description"
+            class="text-input textarea"
+            rows="3"
+            placeholder="Опишите нарушение, ближайший ориентир и время..."
+            data-i18n-placeholder="report_desc_placeholder"
+          ></textarea>
+        </div>
+
+        <p id="reportFeedback" class="form-feedback hidden"></p>
+
+        <div class="modal-actions">
+          <button id="cancelReportBtn" class="btn btn-secondary" type="button" data-i18n="cancel_btn">Отмена</button>
+          <button class="btn btn-primary" type="submit" data-i18n="submit_report_btn">Отправить жалобу</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/leaflet-heat.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

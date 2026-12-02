@@ -1,0 +1,700 @@
+{
+  "city": {
+    "name": "Ош",
+    "country": "Кыргызстан",
+    "center": [40.514, 72.8161],
+    "default_zoom": 13,
+    "last_updated": "2026-12-02T19:10:00+06:00",
+    "i18n": {
+      "ky": { "name": "Ош", "country": "Кыргызстан" },
+      "en": { "name": "Osh", "country": "Kyrgyzstan" }
+    }
+  },
+  "stations": [
+    {
+      "id": "air-jayma-bazaar",
+      "name": "Центральный рынок «Жайма»",
+      "district": "Центр города",
+      "category": "air",
+      "lat": 40.5284,
+      "lng": 72.7985,
+      "status": "unhealthy",
+      "score": 142,
+      "score_label": "AQI",
+      "severity_weight": 0.78,
+      "metrics": [
+        { "label": "PM2.5", "value": 52.4, "unit": "мкг/м³" },
+        { "label": "PM10", "value": 98.1, "unit": "мкг/м³" },
+        { "label": "NO2", "value": 46.0, "unit": "ppb" },
+        { "label": "CO", "value": 1.4, "unit": "ppm" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [95, 128, 134, 122, 142, 136],
+      "summary": "Плотный транспортный поток и печное отопление в зимний период повышают концентрацию мелких частиц у центрального рынка.",
+      "recommendation": "Чувствительным группам населения рекомендуется сократить длительное пребывание вдоль оживлённых магистралей.",
+      "i18n": {
+        "ky": {
+          "name": "«Жайма» борбордук базары",
+          "district": "Шаардын борбору",
+          "metrics": [
+            { "label": "PM2.5", "value": 52.4, "unit": "мкг/м³" },
+            { "label": "PM10", "value": 98.1, "unit": "мкг/м³" },
+            { "label": "NO2", "value": 46.0, "unit": "ppb" },
+            { "label": "CO", "value": 1.4, "unit": "ppm" }
+          ],
+          "summary": "Тыгыз унаа кыймылы жана кышкы меш жылытуусу борбордук базардын айланасында майда бөлүкчөлөрдү көбөйтөт.",
+          "recommendation": "Сезимтал топторго унаа тыгын көчөлөрүндө узак жүрүүнү чектөө сунушталат."
+        },
+        "en": {
+          "name": "Jayma Central Bazaar",
+          "district": "City Center",
+          "metrics": [
+            { "label": "PM2.5", "value": 52.4, "unit": "ug/m3" },
+            { "label": "PM10", "value": 98.1, "unit": "ug/m3" },
+            { "label": "NO2", "value": 46.0, "unit": "ppb" },
+            { "label": "CO", "value": 1.4, "unit": "ppm" }
+          ],
+          "summary": "Heavy traffic congestion and winter coal heating elevate fine particulate matter around the central market.",
+          "recommendation": "Sensitive groups should limit prolonged outdoor exertion along busy transit corridors."
+        }
+      }
+    },
+    {
+      "id": "air-osh-tets",
+      "name": "Район Ошской ТЭЦ",
+      "district": "Восточная промзона",
+      "category": "air",
+      "lat": 40.5318,
+      "lng": 72.8382,
+      "status": "critical",
+      "score": 176,
+      "score_label": "AQI",
+      "severity_weight": 0.94,
+      "metrics": [
+        { "label": "PM2.5", "value": 74.8, "unit": "мкг/м³" },
+        { "label": "PM10", "value": 132.5, "unit": "мкг/м³" },
+        { "label": "NO2", "value": 58.2, "unit": "ppb" },
+        { "label": "SO2", "value": 34.0, "unit": "ppb" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [148, 162, 155, 168, 176, 171],
+      "summary": "Пиковая нагрузка теплоэлектроцентрали усиливает выбросы твёрдых частиц и диоксида серы в восточном секторе.",
+      "recommendation": "Используйте защитную маску на улице и держите окна закрытыми в часы вечерней температурной инверсии.",
+      "i18n": {
+        "ky": {
+          "name": "Ош ЖЭБ (ТЭЦ) аймагы",
+          "district": "Чыгыш өнөр жай зонасы",
+          "metrics": [
+            { "label": "PM2.5", "value": 74.8, "unit": "мкг/м³" },
+            { "label": "PM10", "value": 132.5, "unit": "мкг/м³" },
+            { "label": "NO2", "value": 58.2, "unit": "ppb" },
+            { "label": "SO2", "value": 34.0, "unit": "ppb" }
+          ],
+          "summary": "Жылуулук электр борборунун жогорку жүктөмү чыгыш бөлүктө катуу бөлүкчөлөрдү жана күкүрт диоксидин көбөйтөт.",
+          "recommendation": "Сыртта коргоочу беткап тагыныңыз жана кечки инверсия маалында терезелерди жабык кармаңыз."
+        },
+        "en": {
+          "name": "Osh Combined Heat & Power Plant",
+          "district": "Eastern Industrial Zone",
+          "metrics": [
+            { "label": "PM2.5", "value": 74.8, "unit": "ug/m3" },
+            { "label": "PM10", "value": 132.5, "unit": "ug/m3" },
+            { "label": "NO2", "value": 58.2, "unit": "ppb" },
+            { "label": "SO2", "value": 34.0, "unit": "ppb" }
+          ],
+          "summary": "Peak winter heating load increases particulate and sulfur dioxide emissions in the eastern industrial belt.",
+          "recommendation": "Wear a protective mask outdoors and keep windows closed during evening thermal inversion."
+        }
+      }
+    },
+    {
+      "id": "air-sulaiman-too",
+      "name": "Эко-зона Сулайман-Тоо",
+      "district": "Центральный холм",
+      "category": "air",
+      "lat": 40.5179,
+      "lng": 72.7852,
+      "status": "good",
+      "score": 44,
+      "score_label": "AQI",
+      "severity_weight": 0.22,
+      "metrics": [
+        { "label": "PM2.5", "value": 10.6, "unit": "мкг/м³" },
+        { "label": "PM10", "value": 24.3, "unit": "мкг/м³" },
+        { "label": "NO2", "value": 14.5, "unit": "ppb" },
+        { "label": "CO", "value": 0.4, "unit": "ppm" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [38, 42, 40, 41, 44, 39],
+      "summary": "Возвышенный рельеф и зелёные насаждения обеспечивают более чистую циркуляцию воздуха по сравнению с низиной.",
+      "recommendation": "Безопасно для прогулок, спорта на открытом воздухе и отдыха.",
+      "i18n": {
+        "ky": {
+          "name": "Сулайман-Тоо эко-аймагы",
+          "district": "Борбордук дөңсөө",
+          "metrics": [
+            { "label": "PM2.5", "value": 10.6, "unit": "мкг/м³" },
+            { "label": "PM10", "value": 24.3, "unit": "мкг/м³" },
+            { "label": "NO2", "value": 14.5, "unit": "ppb" },
+            { "label": "CO", "value": 0.4, "unit": "ppm" }
+          ],
+          "summary": "Бийик рельеф жана жашыл бак-дарактар ойдуңга караганда абанын таза айлануусун камсыз кылат.",
+          "recommendation": "Сейилдөө, ачык абада машыгуу жана эс алуу үчүн коопсуз."
+        },
+        "en": {
+          "name": "Sulaiman-Too Eco Zone",
+          "district": "Central Hill",
+          "metrics": [
+            { "label": "PM2.5", "value": 10.6, "unit": "ug/m3" },
+            { "label": "PM10", "value": 24.3, "unit": "ug/m3" },
+            { "label": "NO2", "value": 14.5, "unit": "ppb" },
+            { "label": "CO", "value": 0.4, "unit": "ppm" }
+          ],
+          "summary": "Elevated terrain and surrounding greenery maintain cleaner air circulation than the valley floor.",
+          "recommendation": "Safe for walking trails, outdoor exercise, and recreation."
+        }
+      }
+    },
+    {
+      "id": "air-yugo-vostok",
+      "name": "Микрорайон Юго-Восток",
+      "district": "Юго-Восточный жилой массив",
+      "category": "air",
+      "lat": 40.4945,
+      "lng": 72.8315,
+      "status": "moderate",
+      "score": 89,
+      "score_label": "AQI",
+      "severity_weight": 0.48,
+      "metrics": [
+        { "label": "PM2.5", "value": 29.8, "unit": "мкг/м³" },
+        { "label": "PM10", "value": 56.4, "unit": "мкг/м³" },
+        { "label": "NO2", "value": 27.1, "unit": "ppb" },
+        { "label": "CO", "value": 0.8, "unit": "ppm" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [72, 84, 78, 80, 89, 86],
+      "summary": "Умеренное вечернее задымление от близлежащего частного сектора с угольным отоплением.",
+      "recommendation": "Проветривайте помещения днём, когда рассеивание воздушных масс максимально.",
+      "i18n": {
+        "ky": {
+          "name": "Түштүк-Чыгыш кичирайону",
+          "district": "Түштүк-Чыгыш турак жай массиви",
+          "metrics": [
+            { "label": "PM2.5", "value": 29.8, "unit": "мкг/м³" },
+            { "label": "PM10", "value": 56.4, "unit": "мкг/м³" },
+            { "label": "NO2", "value": 27.1, "unit": "ppb" },
+            { "label": "CO", "value": 0.8, "unit": "ppm" }
+          ],
+          "summary": "Көмүр жаккан жакынкы жеке турак жай секторунан кечки орточо түтүн топтолууда.",
+          "recommendation": "Аба тараган күндүзгү убакта бөлмөлөрдү желдетиңиз."
+        },
+        "en": {
+          "name": "Yugo-Vostok Microdistrict",
+          "district": "South-East Residential",
+          "metrics": [
+            { "label": "PM2.5", "value": 29.8, "unit": "ug/m3" },
+            { "label": "PM10", "value": 56.4, "unit": "ug/m3" },
+            { "label": "NO2", "value": 27.1, "unit": "ppb" },
+            { "label": "CO", "value": 0.8, "unit": "ppm" }
+          ],
+          "summary": "Moderate evening smoke accumulation from nearby private homes using coal heating.",
+          "recommendation": "Ventilate rooms during midday hours when wind dispersion is strongest."
+        }
+      }
+    },
+    {
+      "id": "air-zapadny-road",
+      "name": "Мкр. Западный / Трасса в аэропорт",
+      "district": "Северо-Западный въезд",
+      "category": "air",
+      "lat": 40.5472,
+      "lng": 72.7894,
+      "status": "moderate",
+      "score": 96,
+      "score_label": "AQI",
+      "severity_weight": 0.52,
+      "metrics": [
+        { "label": "PM2.5", "value": 33.4, "unit": "мкг/м³" },
+        { "label": "PM10", "value": 67.9, "unit": "мкг/м³" },
+        { "label": "NO2", "value": 36.4, "unit": "ppb" },
+        { "label": "CO", "value": 1.0, "unit": "ppm" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [76, 92, 88, 90, 96, 85],
+      "summary": "Транзитный и грузовой поток на северной магистрали создаёт локальные пики NO2 и дорожной пыли.",
+      "recommendation": "Необходимы придорожные зелёные барьеры и контроль выхлопов дизельного транспорта в часы пик.",
+      "i18n": {
+        "ky": {
+          "name": "Батыш кичирайону / Аэропорт трассасы",
+          "district": "Түндүк-Батыш кире бериш",
+          "metrics": [
+            { "label": "PM2.5", "value": 33.4, "unit": "мкг/м³" },
+            { "label": "PM10", "value": 67.9, "unit": "мкг/м³" },
+            { "label": "NO2", "value": 36.4, "unit": "ppb" },
+            { "label": "CO", "value": 1.0, "unit": "ppm" }
+          ],
+          "summary": "Түндүк магистралдагы жүк жана транзиттик унаалар NO2 жана жол чаңынын деңгээлин жогорулатат.",
+          "recommendation": "Жол жээгине жашыл тосмолорду отургузуу жана дизелдик унаалардын түтүнүн көзөмөлдөө зарыл."
+        },
+        "en": {
+          "name": "Zapadny / Airport Highway",
+          "district": "North-West Gateway",
+          "metrics": [
+            { "label": "PM2.5", "value": 33.4, "unit": "ug/m3" },
+            { "label": "PM10", "value": 67.9, "unit": "ug/m3" },
+            { "label": "NO2", "value": 36.4, "unit": "ppb" },
+            { "label": "CO", "value": 1.0, "unit": "ppm" }
+          ],
+          "summary": "Freight and commuter traffic along the northern highway creates localized NO2 and road dust spikes.",
+          "recommendation": "Expand roadside tree buffers and monitor rush-hour diesel emissions."
+        }
+      }
+    },
+    {
+      "id": "water-ak-buura-upstream",
+      "name": "Ак-Буура: верхний водозабор",
+      "district": "Толойкон (юг)",
+      "category": "water",
+      "lat": 40.4785,
+      "lng": 72.8112,
+      "status": "good",
+      "score": 86,
+      "score_label": "WQI",
+      "severity_weight": 0.16,
+      "metrics": [
+        { "label": "pH", "value": 7.6, "unit": "pH" },
+        { "label": "Раствор. O2", "value": 9.8, "unit": "мг/л" },
+        { "label": "Мутность", "value": 4.2, "unit": "NTU" },
+        { "label": "Нитраты", "value": 3.1, "unit": "мг/л" }
+      ],
+      "trend_labels": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+      "trend_values": [88, 87, 89, 85, 86, 86],
+      "summary": "Горный приток на входе в город сохраняет высокий уровень растворённого кислорода и минимальную мутность.",
+      "recommendation": "Охраняйте прибрежную буферную зону выше по течению для защиты питьевого водозабора.",
+      "i18n": {
+        "ky": {
+          "name": "Ак-Буура: жогорку суу алгыч",
+          "district": "Төлөйкөн (түштүк)",
+          "metrics": [
+            { "label": "pH", "value": 7.6, "unit": "pH" },
+            { "label": "Эриген O2", "value": 9.8, "unit": "мг/л" },
+            { "label": "Ылайлануу", "value": 4.2, "unit": "NTU" },
+            { "label": "Нитраттар", "value": 3.1, "unit": "мг/л" }
+          ],
+          "trend_labels": ["Дш", "Шш", "Шр", "Бш", "Жм", "Иш"],
+          "summary": "Шаарга кире бериштеги тоо суусунда эриген кычкылтек жогору, ал эми ылайлануу минималдуу.",
+          "recommendation": "Ичүүчү суу алуучу аймакты коргоо үчүн жээктеги буфердик тилкени сактаңыз."
+        },
+        "en": {
+          "name": "Ak-Buura Upstream Intake",
+          "district": "Toloykon South",
+          "metrics": [
+            { "label": "pH", "value": 7.6, "unit": "pH" },
+            { "label": "Dissolved O2", "value": 9.8, "unit": "mg/L" },
+            { "label": "Turbidity", "value": 4.2, "unit": "NTU" },
+            { "label": "Nitrates", "value": 3.1, "unit": "mg/L" }
+          ],
+          "trend_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          "summary": "Mountain inflow entering Osh maintains high dissolved oxygen and minimal turbidity.",
+          "recommendation": "Preserve upstream riparian buffer zones to protect municipal drinking water intake."
+        }
+      }
+    },
+    {
+      "id": "water-ak-buura-center",
+      "name": "Ак-Буура: Центральный мост",
+      "district": "Центр города",
+      "category": "water",
+      "lat": 40.5205,
+      "lng": 72.7998,
+      "status": "moderate",
+      "score": 64,
+      "score_label": "WQI",
+      "severity_weight": 0.45,
+      "metrics": [
+        { "label": "pH", "value": 7.9, "unit": "pH" },
+        { "label": "Раствор. O2", "value": 7.4, "unit": "мг/л" },
+        { "label": "Мутность", "value": 16.5, "unit": "NTU" },
+        { "label": "Нитраты", "value": 11.8, "unit": "мг/л" }
+      ],
+      "trend_labels": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+      "trend_values": [68, 66, 65, 62, 63, 64],
+      "summary": "Городские ливневые стоки и бытовой мусор у набережной умеренно повышают мутность реки в центре.",
+      "recommendation": "Проверить фильтры ливневых стоков у центральных мостов и очистить береговую линию.",
+      "i18n": {
+        "ky": {
+          "name": "Ак-Буура: Борбордук көпүрө",
+          "district": "Шаардын борбору",
+          "metrics": [
+            { "label": "pH", "value": 7.9, "unit": "pH" },
+            { "label": "Эриген O2", "value": 7.4, "unit": "мг/л" },
+            { "label": "Ылайлануу", "value": 16.5, "unit": "NTU" },
+            { "label": "Нитраттар", "value": 11.8, "unit": "мг/л" }
+          ],
+          "trend_labels": ["Дш", "Шш", "Шр", "Бш", "Жм", "Иш"],
+          "summary": "Шаардык жамгыр суулары жана жээктеги таштандылар борбордук бөлүктө дарыянын ылайлануусун көбөйтүүдө.",
+          "recommendation": "Борбордук көпүрөлөрдөгү суу чыпкаларын текшерип, жээкти тазалоо керек."
+        },
+        "en": {
+          "name": "Ak-Buura Central Bridge",
+          "district": "City Center",
+          "metrics": [
+            { "label": "pH", "value": 7.9, "unit": "pH" },
+            { "label": "Dissolved O2", "value": 7.4, "unit": "mg/L" },
+            { "label": "Turbidity", "value": 16.5, "unit": "NTU" },
+            { "label": "Nitrates", "value": 11.8, "unit": "mg/L" }
+          ],
+          "trend_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          "summary": "Urban stormwater runoff and embankment debris moderately increase river turbidity downtown.",
+          "recommendation": "Inspect storm drain filters along central bridges and clear shoreline litter."
+        }
+      }
+    },
+    {
+      "id": "water-ak-buura-downstream",
+      "name": "Ак-Буура: северный выход из города",
+      "district": "Нижнее течение",
+      "category": "water",
+      "lat": 40.5515,
+      "lng": 72.8124,
+      "status": "unhealthy",
+      "score": 41,
+      "score_label": "WQI",
+      "severity_weight": 0.74,
+      "metrics": [
+        { "label": "pH", "value": 8.3, "unit": "pH" },
+        { "label": "Раствор. O2", "value": 5.3, "unit": "мг/л" },
+        { "label": "Мутность", "value": 29.4, "unit": "NTU" },
+        { "label": "Нитраты", "value": 24.6, "unit": "мг/л" }
+      ],
+      "trend_labels": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+      "trend_values": [46, 44, 43, 40, 42, 41],
+      "summary": "Накопленные городские стоки и возвратные воды оросительных каналов снижают качество воды ниже по течению.",
+      "recommendation": "Не использовать воду без очистки; провести аудит несанкционированных сбросов.",
+      "i18n": {
+        "ky": {
+          "name": "Ак-Буура: шаардан түндүк чыгыш",
+          "district": "Төмөнкү агым",
+          "metrics": [
+            { "label": "pH", "value": 8.3, "unit": "pH" },
+            { "label": "Эриген O2", "value": 5.3, "unit": "мг/л" },
+            { "label": "Ылайлануу", "value": 29.4, "unit": "NTU" },
+            { "label": "Нитраттар", "value": 24.6, "unit": "мг/л" }
+          ],
+          "trend_labels": ["Дш", "Шш", "Шр", "Бш", "Жм", "Иш"],
+          "summary": "Топтолгон шаардык агынды суулар төмөнкү агымда суунун сапатын начарлатууда.",
+          "recommendation": "Сууну тазалабай колдонбоңуз; мыйзамсыз суу төгүүлөрдү текшерүү зарыл."
+        },
+        "en": {
+          "name": "Ak-Buura Downstream Exit",
+          "district": "Northern Outflow",
+          "metrics": [
+            { "label": "pH", "value": 8.3, "unit": "pH" },
+            { "label": "Dissolved O2", "value": 5.3, "unit": "mg/L" },
+            { "label": "Turbidity", "value": 29.4, "unit": "NTU" },
+            { "label": "Nitrates", "value": 24.6, "unit": "mg/L" }
+          ],
+          "trend_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          "summary": "Cumulative urban discharge and canal return flows degrade downstream water quality.",
+          "recommendation": "Avoid direct use without treatment; audit unauthorized discharge pipes."
+        }
+      }
+    },
+    {
+      "id": "water-navoi-canal",
+      "name": "Оросительный канал парка Навои",
+      "district": "Парковая зона",
+      "category": "water",
+      "lat": 40.5142,
+      "lng": 72.8045,
+      "status": "moderate",
+      "score": 68,
+      "score_label": "WQI",
+      "severity_weight": 0.4,
+      "metrics": [
+        { "label": "pH", "value": 7.7, "unit": "pH" },
+        { "label": "Раствор. O2", "value": 7.9, "unit": "мг/л" },
+        { "label": "Мутность", "value": 12.1, "unit": "NTU" },
+        { "label": "Нитраты", "value": 9.4, "unit": "мг/л" }
+      ],
+      "trend_labels": ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб"],
+      "trend_values": [70, 69, 68, 67, 68, 68],
+      "summary": "Опавшая листва и уличный смыв увеличивают содержание органики в парковых арыках.",
+      "recommendation": "Запланировать регулярную расчистку русла ила до начала весеннего полива.",
+      "i18n": {
+        "ky": {
+          "name": "Навои паркынын сугат каналы",
+          "district": "Парк аймагы",
+          "metrics": [
+            { "label": "pH", "value": 7.7, "unit": "pH" },
+            { "label": "Эриген O2", "value": 7.9, "unit": "мг/л" },
+            { "label": "Ылайлануу", "value": 12.1, "unit": "NTU" },
+            { "label": "Нитраттар", "value": 9.4, "unit": "мг/л" }
+          ],
+          "trend_labels": ["Дш", "Шш", "Шр", "Бш", "Жм", "Иш"],
+          "summary": "Түшкөн жалбырактар жана көчө суулары парк арыктарындагы органиканы көбөйтүүдө.",
+          "recommendation": "Жазгы сугат башталганга чейин арыкты ылайдан тазалоону пландаштыруу."
+        },
+        "en": {
+          "name": "Navoi Park Irrigation Canal",
+          "district": "Central Park Zone",
+          "metrics": [
+            { "label": "pH", "value": 7.7, "unit": "pH" },
+            { "label": "Dissolved O2", "value": 7.9, "unit": "mg/L" },
+            { "label": "Turbidity", "value": 12.1, "unit": "NTU" },
+            { "label": "Nitrates", "value": 9.4, "unit": "mg/L" }
+          ],
+          "trend_labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          "summary": "Leaf litter and street runoff raise organic load in secondary park canals.",
+          "recommendation": "Schedule periodic canal silt cleanup before spring irrigation peak."
+        }
+      }
+    },
+    {
+      "id": "soil-khbk-industrial",
+      "name": "Промзона ХБК и склады",
+      "district": "Район ХБК",
+      "category": "soil_waste",
+      "lat": 40.5192,
+      "lng": 72.8358,
+      "status": "unhealthy",
+      "score": 71,
+      "score_label": "Индекс риска",
+      "severity_weight": 0.72,
+      "metrics": [
+        { "label": "Загрязнение почвы", "value": 71, "unit": "/100" },
+        { "label": "Тяжёлые металлы", "value": "Повышены", "unit": "Zn/Pb" },
+        { "label": "Стихийные свалки", "value": 4, "unit": "точки" },
+        { "label": "Вывоз ТБО", "value": 64, "unit": "%" }
+      ],
+      "trend_labels": ["Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+      "trend_values": [64, 66, 68, 69, 70, 71],
+      "summary": "Остаточное промышленное загрязнение грунта сочетается со сбросом строительного мусора по периметру.",
+      "recommendation": "Провести лабораторный анализ почв и установить огороженные контейнерные площадки.",
+      "i18n": {
+        "ky": {
+          "name": "ХБК өнөр жай зонасы жана кампалар",
+          "district": "ХБК району",
+          "score_label": "Коркунуч индекси",
+          "metrics": [
+            { "label": "Топурактын булганышы", "value": 71, "unit": "/100" },
+            { "label": "Оор металлдар", "value": "Жогору", "unit": "Zn/Pb" },
+            { "label": "Башаламан таштанды", "value": 4, "unit": "жай" },
+            { "label": "Таштанды чыгаруу", "value": 64, "unit": "%" }
+          ],
+          "trend_labels": ["Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+          "summary": "Өнөр жай калдыктары жана курулуш таштандыларын төгүү кыртышты булгоодо.",
+          "recommendation": "Топуракты лабораториялык анализден өткөрүү жана тосулган контейнер аянтчаларын орнотуу."
+        },
+        "en": {
+          "name": "Former Textile & Warehouse Zone",
+          "district": "KhBK District",
+          "score_label": "Risk Index",
+          "metrics": [
+            { "label": "Soil Contamination", "value": 71, "unit": "/100" },
+            { "label": "Heavy Metals", "value": "Elevated", "unit": "Zn/Pb" },
+            { "label": "Illegal Dump Sites", "value": 4, "unit": "spots" },
+            { "label": "Collection Coverage", "value": 64, "unit": "%" }
+          ],
+          "trend_labels": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          "summary": "Legacy industrial soil residue combined with construction debris dumping along perimeter lots.",
+          "recommendation": "Conduct soil remediation testing and install fenced waste collection containers."
+        }
+      }
+    },
+    {
+      "id": "soil-north-landfill",
+      "name": "Северный периметр мусорного полигона",
+      "district": "Северо-Восточная окраина",
+      "category": "soil_waste",
+      "lat": 40.5562,
+      "lng": 72.842,
+      "status": "critical",
+      "score": 88,
+      "score_label": "Индекс риска",
+      "severity_weight": 0.91,
+      "metrics": [
+        { "label": "Нагрузка ТБО", "value": 88, "unit": "/100" },
+        { "label": "Очаги метана", "value": "Выявлены", "unit": "датчик" },
+        { "label": "Риск тления", "value": "Высокий", "unit": "тревога" },
+        { "label": "Сортировка", "value": 18, "unit": "%" }
+      ],
+      "trend_labels": ["Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+      "trend_values": [79, 82, 85, 84, 86, 88],
+      "summary": "Высокое накопление твёрдых бытовых отходов с периодическим риском тления и задымления жилых кварталов.",
+      "recommendation": "Внедрить термоконтроль против возгораний и расширить сортировку пластика и органики.",
+      "i18n": {
+        "ky": {
+          "name": "Таштанды полигонунун түндүк чети",
+          "district": "Түндүк-Чыгыш чети",
+          "score_label": "Коркунуч индекси",
+          "metrics": [
+            { "label": "Таштанды жүктөмү", "value": 88, "unit": "/100" },
+            { "label": "Метан очоктору", "value": "Аныкталды", "unit": "датчик" },
+            { "label": "Түтөө коркунучу", "value": "Жогору", "unit": "белги" },
+            { "label": "Иргөө деңгээли", "value": 18, "unit": "%" }
+          ],
+          "trend_labels": ["Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+          "summary": "Катуу тиричилик калдыктарынын көп топтолушу жакынкы конуштарга түтүн коркунучун жаратууда.",
+          "recommendation": "Өрттөн коргоочу термокөзөмөл орнотуу жана пластик менен органиканы иргөөнү кеңейтүү."
+        },
+        "en": {
+          "name": "Northern Waste Transfer Perimeter",
+          "district": "North-East Edge",
+          "score_label": "Risk Index",
+          "metrics": [
+            { "label": "Waste Pressure", "value": 88, "unit": "/100" },
+            { "label": "Methane Hotspot", "value": "Detected", "unit": "sensor" },
+            { "label": "Smoldering Risk", "value": "High", "unit": "alert" },
+            { "label": "Sorting Rate", "value": 18, "unit": "%" }
+          ],
+          "trend_labels": ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          "summary": "High solid-waste accumulation with periodic smoldering risk affecting downwind neighborhoods.",
+          "recommendation": "Deploy fire-suppression thermal monitoring and expand plastic and organic sorting."
+        }
+      }
+    },
+    {
+      "id": "noise-central-hub",
+      "name": "Перекрёсток Ленина и Курманжан Датка",
+      "district": "Центральный узел",
+      "category": "noise_green",
+      "lat": 40.5148,
+      "lng": 72.7965,
+      "status": "unhealthy",
+      "score": 76,
+      "score_label": "дБ(А)",
+      "severity_weight": 0.69,
+      "metrics": [
+        { "label": "Уровень шума", "value": 76.2, "unit": "дБ(А)" },
+        { "label": "Пик трафика", "value": 84.5, "unit": "дБ(А)" },
+        { "label": "Крона деревьев", "value": 19, "unit": "%" },
+        { "label": "Тепловой остров", "value": "+3.2", "unit": "°C" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [58, 74, 73, 75, 76, 68],
+      "summary": "Интенсивное движение маршруток и личного автотранспорта превышает дневные нормы акустического комфорта.",
+      "recommendation": "Высадить шумозащитные зелёные полосы и оптимизировать фазы светофоров.",
+      "i18n": {
+        "ky": {
+          "name": "Ленин жана Курманжан Датка кесилиши",
+          "district": "Борбордук түйүн",
+          "score_label": "дБ(А)",
+          "metrics": [
+            { "label": "Ызы-чуу деңгээли", "value": 76.2, "unit": "дБ(А)" },
+            { "label": "Эң жогорку трафик", "value": 84.5, "unit": "дБ(А)" },
+            { "label": "Бак-дарак капталы", "value": 19, "unit": "%" },
+            { "label": "Жылуулук аралы", "value": "+3.2", "unit": "°C" }
+          ],
+          "summary": "Коомдук жана жеке унаалардын тыгыз кыймылы күндүзгү ызы-чуу чегинен ашат.",
+          "recommendation": "Ызы-чуудан коргоочу жашыл тилкелерди отургузуу жана светофор фазаларын оптималдаштыруу."
+        },
+        "en": {
+          "name": "Lenin & Kurmanjan Datka Junction",
+          "district": "Central Transit Hub",
+          "score_label": "dB(A)",
+          "metrics": [
+            { "label": "Noise Level", "value": 76.2, "unit": "dB(A)" },
+            { "label": "Peak Traffic", "value": 84.5, "unit": "dB(A)" },
+            { "label": "Tree Canopy", "value": 19, "unit": "%" },
+            { "label": "Surface Heat", "value": "+3.2", "unit": "deg C" }
+          ],
+          "summary": "Dense minibus and car traffic exceeds daytime urban acoustic comfort thresholds.",
+          "recommendation": "Introduce acoustic green belts and optimize traffic signal synchronization."
+        }
+      }
+    },
+    {
+      "id": "green-ak-buura-park",
+      "name": "Зелёный пояс парка Алишера Навои",
+      "district": "Центральный парк",
+      "category": "noise_green",
+      "lat": 40.5112,
+      "lng": 72.8018,
+      "status": "good",
+      "score": 49,
+      "score_label": "дБ(А)",
+      "severity_weight": 0.18,
+      "metrics": [
+        { "label": "Уровень шума", "value": 49.0, "unit": "дБ(А)" },
+        { "label": "Озеленение", "value": 74, "unit": "%" },
+        { "label": "Охлаждение", "value": "-2.8", "unit": "°C" },
+        { "label": "Биоразнообразие", "value": "Высокое", "unit": "индекс" }
+      ],
+      "trend_labels": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+      "trend_values": [42, 47, 50, 51, 49, 45],
+      "summary": "Многолетние чинары и тополя заметно снижают городской шум и летний перегрев воздуха.",
+      "recommendation": "Поддерживать капельный полив и продлить зелёные коридоры в соседние жилые кварталы.",
+      "i18n": {
+        "ky": {
+          "name": "Алишер Навои паркынын жашыл тилкеси",
+          "district": "Борбордук парк",
+          "score_label": "дБ(А)",
+          "metrics": [
+            { "label": "Ызы-чуу деңгээли", "value": 49.0, "unit": "дБ(А)" },
+            { "label": "Жашылдандыруу", "value": 74, "unit": "%" },
+            { "label": "Салкындатуу", "value": "-2.8", "unit": "°C" },
+            { "label": "Биоартүрдүүлүк", "value": "Жогору", "unit": "индекс" }
+          ],
+          "summary": "Көп жылдык чынарлар жана теректер шаар ызы-чуусун жана жайкы ысыкты кыйла азайтат.",
+          "recommendation": "Тамчылатып сугарууну сактап, жашыл коридорлорду коңшу кварталдарга узартуу."
+        },
+        "en": {
+          "name": "Alisher Navoi Park Canopy",
+          "district": "Central Green Belt",
+          "score_label": "dB(A)",
+          "metrics": [
+            { "label": "Noise Level", "value": 49.0, "unit": "dB(A)" },
+            { "label": "Tree Canopy", "value": 74, "unit": "%" },
+            { "label": "Cooling Effect", "value": "-2.8", "unit": "deg C" },
+            { "label": "Biodiversity", "value": "High", "unit": "index" }
+          ],
+          "summary": "Mature plane and poplar trees significantly reduce ambient noise and summer heat island effect.",
+          "recommendation": "Maintain drip irrigation and extend green corridors toward adjacent residential blocks."
+        }
+      }
+    }
+  ],
+  "citizen_reports": [
+    {
+      "id": "rep-1001",
+      "author_name": "Айбек К.",
+      "title": "Сжигание покрышек у гаражного кооператива",
+      "category": "air",
+      "severity": "unhealthy",
+      "lat": 40.5342,
+      "lng": 72.8265,
+      "description": "Густой чёрный дым со стороны восточных автогаражей около 17:30.",
+      "created_at": "2026-12-02T17:40:00+06:00",
+      "status": "in_progress",
+      "admin_note": "Передано в инспекцию для выездной проверки."
+    },
+    {
+      "id": "rep-1002",
+      "author_name": "Мадина Т.",
+      "title": "Пена и масляная плёнка на притоке канала",
+      "category": "water",
+      "severity": "unhealthy",
+      "lat": 40.5388,
+      "lng": 72.8054,
+      "description": "Заметная мыльная пена поступает в боковой арык ниже ряда автомоек.",
+      "created_at": "2026-12-02T15:15:00+06:00",
+      "status": "open",
+      "admin_note": ""
+    },
+    {
+      "id": "rep-1003",
+      "author_name": "Руслан М.",
+      "title": "Переполненные мусорные баки за рыночным переулком",
+      "category": "soil_waste",
+      "severity": "moderate",
+      "lat": 40.5255,
+      "lng": 72.8021,
+      "description": "Пластиковая тара и пищевые отходы скапливаются вокруг контейнерной площадки.",
+      "created_at": "2026-12-02T12:20:00+06:00",
+      "status": "resolved",
+      "admin_note": "Контейнеры вывезены коммунальной службой."
+    }
+  ]
+}
